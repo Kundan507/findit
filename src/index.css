@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14213d;
+  --color-paper: #f2f5f7;
+  --color-brand: #2743c4;
+  --color-tag: #ffd23f;
+  --color-lost: #b4361f;
+  --color-found: #0b7055;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+}
+
+body { @apply bg-paper font-sans text-ink antialiased; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-brand text-white hover:brightness-110; }
+  .btn-tag { @apply bg-tag text-ink hover:brightness-95; }
+  .btn-ghost { @apply border border-ink/20 bg-white hover:border-ink/50; }
+  .btn-danger { @apply border border-lost/30 bg-white text-lost hover:bg-lost/5; }
+  .field { @apply mt-1 block w-full rounded-lg border border-ink/20 bg-white px-3 py-2.5 font-normal; }
+  .panel { @apply rounded-xl border border-ink/10 bg-white p-5; }
+  /* Signature element: listings look like the paper tags tied to held property */
+  .hang-tag { @apply relative overflow-hidden rounded-xl rounded-t-3xl border border-ink/15 bg-white; }
+  .hang-tag::before { content: ""; @apply absolute left-1/2 top-2 z-10 size-3.5 -translate-x-1/2 rounded-full border-2 border-ink/40 bg-paper; }
+}
+
+.enter { animation: enter .25s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Onboarding motion. The reduced-motion rule above switches all of it off. */
+.ob-scene { animation: ob-in .45s ease-out; }
+.ob-float { animation: ob-float 4s ease-in-out infinite; }
+.ob-dash { background: repeating-linear-gradient(90deg, var(--color-tag) 0 8px, transparent 8px 16px); animation: ob-dash .8s linear infinite; }
+@keyframes ob-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes ob-float { 50% { transform: translateY(-6px); } }
+@keyframes ob-dash { to { background-position: 16px 0; } }
